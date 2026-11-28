@@ -1,0 +1,244 @@
+{
+  "name": "Justice LS",
+  "repo": "GTA-JUSTICE-LS",
+  "assembly": "JusticeLS",
+  "category": "law",
+  "tagline": "Arrests become persistent court cases, prison buses and courthouse protests",
+  "summary": "Every arrest in Los Santos becomes a case that moves through California-style hearings, trial, sentencing and prison on the game clock, whether you are watching or not. If you escape the police an arrest warrant stays on file and patrols can recognize you; if you are arrested you get a court date to keep. Big trials draw press, police lines and protests to the courthouse steps.",
+  "highlights": [
+    "Persistent docket saved to JusticeLS.state: arraignment, preliminary hearing, jury trial, sentencing, prison, release",
+    "Court sits weekdays 08:30-16:30; real-calendar delays (48 h arraignment, 10 court days, 60 days to trial), scalable with Pace",
+    "Your escapes leave a warrant of 3, 7, 30 days or until arrest; patrols recognize you, less if you change clothes",
+    "Prison buses and vans drive the real road network between Bolingbroke and the courthouse, with sheriff escort for high-profile prisoners",
+    "High-profile trials: press van, barriers, police line, vigil, rally or march, then joy or anger at the verdict",
+    "Anger ends with three dispersal orders (PC 409), tear gas, a few arrests that become new cases; capped crowds for integrated GPUs"
+  ],
+  "how_it_works": "JusticeScript is a SHVDN3 script whose logic runs every 500 ms. A pure rule engine (Rules in JusticeRules.cs, no GTA references) advances each Case one hearing at a time from random draws and the game calendar converted to absolute minutes; DocketTick creates background arrests and high-profile cases from per-day rates, advances up to six due cases per pass while the court sits, and watches peds cuffed near the player to open cases for arrests it sees. PlayerTick tracks wanted episodes and turns an escape into a Warrant case and an arrest into bail plus a court date; a patrol-recognition check runs once a second while a warrant is active. CourtTick builds the courthouse scene within 260 m and BusTick starts prison runs within 400 m of either end, both with entities that are persistent only while owned and deleted when the player leaves. State is written atomically to a text file, and the warrant level is published for Road Law LS through AppDomain data.",
+  "controls": [
+    {
+      "keys": "Ctrl+Alt+J",
+      "action": "Set the courthouse to where you stand, facing the doors; the position and facing are written to the INI"
+    },
+    {
+      "keys": "Ctrl+Alt+P",
+      "action": "Demo: turn a high-profile trial into verdict day (verdict in 30 game minutes if the court is sitting)"
+    },
+    {
+      "keys": "Ctrl+Alt+B",
+      "action": "Demo: send an escorted prison bus toward the nearer of courthouse or prison"
+    }
+  ],
+  "requirements": [
+    {
+      "name": "ScriptHookV",
+      "version": "current build for GTA V Legacy",
+      "required": true
+    },
+    {
+      "name": "ScriptHookVDotNet 3",
+      "version": "3.7.0 nightly (built against nightly.188)",
+      "required": true
+    },
+    {
+      "name": "Road Law LS",
+      "version": "any build that reads Justice.Warrant",
+      "required": false
+    }
+  ],
+  "config": [
+    {
+      "section": "General",
+      "key": "Enabled",
+      "default": "true",
+      "description": "Master switch for the whole mod"
+    },
+    {
+      "section": "General",
+      "key": "Notifications",
+      "default": "true",
+      "description": "Show most ticker messages (your own hearing result and the demo messages always show)"
+    },
+    {
+      "section": "General",
+      "key": "WeazelNews",
+      "default": "true",
+      "description": "Weazel News banners for big cases, at most one every 20 s"
+    },
+    {
+      "section": "Docket",
+      "key": "Pace",
+      "default": "1.0",
+      "description": "Scale of the long calendar gaps (trial dates, retrials); 1.0 is realistic, 0.5 brings trials twice as soon; clamped 0.05-10"
+    },
+    {
+      "section": "Docket",
+      "key": "NotableArrestsPerDay",
+      "default": "3",
+      "description": "Background arrests per game day, in addition to the ones you witness"
+    },
+    {
+      "section": "Docket",
+      "key": "BigCasesPerMonth",
+      "default": "3",
+      "description": "High-profile cases (officer, activist, official, murder, star) opened per game month"
+    },
+    {
+      "section": "Courthouse",
+      "key": "Protests",
+      "default": "true",
+      "description": "Build the courthouse scene and protests"
+    },
+    {
+      "section": "Courthouse",
+      "key": "MaxCrowd",
+      "default": "14",
+      "description": "Maximum protesters at the courthouse (0-30)"
+    },
+    {
+      "section": "Courthouse",
+      "key": "MaxPolice",
+      "default": "6",
+      "description": "Maximum police officers on the line (0-12)"
+    },
+    {
+      "section": "Courthouse",
+      "key": "X",
+      "default": "-544.9",
+      "description": "Courthouse forecourt X; default is the Rockford Hills civic center"
+    },
+    {
+      "section": "Courthouse",
+      "key": "Y",
+      "default": "-204.4",
+      "description": "Courthouse forecourt Y"
+    },
+    {
+      "section": "Courthouse",
+      "key": "Z",
+      "default": "38.2",
+      "description": "Courthouse forecourt Z"
+    },
+    {
+      "section": "Courthouse",
+      "key": "FacingHeading",
+      "default": "",
+      "description": "Not in the shipped file: written by Ctrl+Alt+J, direction the crowd faces; without it the front is found by raycasts"
+    },
+    {
+      "section": "Prison",
+      "key": "Buses",
+      "default": "true",
+      "description": "Run prison buses between Bolingbroke and the courthouse"
+    },
+    {
+      "section": "Prison",
+      "key": "X",
+      "default": "1847.5",
+      "description": "Bolingbroke gate X"
+    },
+    {
+      "section": "Prison",
+      "key": "Y",
+      "default": "2586.0",
+      "description": "Bolingbroke gate Y"
+    },
+    {
+      "section": "Prison",
+      "key": "Z",
+      "default": "45.7",
+      "description": "Bolingbroke gate Z"
+    },
+    {
+      "section": "Player",
+      "key": "Warrants",
+      "default": "true",
+      "description": "An escaped wanted episode leaves an arrest warrant and patrol recognition"
+    },
+    {
+      "section": "Player",
+      "key": "CourtDates",
+      "default": "true",
+      "description": "An arrest creates a court date; missing it creates a warrant (PC 1320)"
+    },
+    {
+      "section": "Player",
+      "key": "Sentences",
+      "default": "true",
+      "description": "A felony conviction costs a fine and 48 h of detention; off means the fine only"
+    }
+  ],
+  "bus": {
+    "publishes": [
+      {
+        "key": "Justice.Warrant",
+        "type": "int",
+        "meaning": "Stars of the player's active arrest warrant, 0 when none; read by Road Law LS at traffic stops"
+      }
+    ],
+    "reads": []
+  },
+  "tests": {
+    "count": 72,
+    "bench": "tests/JusticeTests.cs",
+    "what": "Console bench on the pure rules: calendar and court-day maths, offense and bail tables, every procedure branch (plea, dismissal, hung jury, acquittal, sentencing, prison, release), bus windows, warrant duration and recognition odds, crowd size and moods, and a full save-file round trip with corrupted lines ignored"
+  },
+  "stats": {
+    "cs_lines": 1565,
+    "source_files": 6
+  },
+  "status": {
+    "level": "loaded",
+    "evidence": "JusticeLS.log in the game scripts folder has 25 lines from one session on 2026-11-15 (about 19:46-20:48, by file times; the log has no date stamps): the script started, seeded 18 cases, logged 5 PLAYER_WARRANT events (1-4 stars) and 2 PLAYER_RECOGNIZED events. No errors. No hearing, courthouse scene, bus or player arrest lines appear in the log."
+  },
+  "compat": {
+    "legacy": "supported",
+    "enhanced_compile": "fails: GTA.Ped.Create, GTA.Prop.Create, GTA.Vehicle.Create",
+    "enhanced_runtime": "untested"
+  },
+  "player_safety": "Nothing in the mod can kill the player. The rioters' broken windows skip the player's current and last vehicle, tear gas is a visual particle effect with no damage, buses and crowds only exist near the courthouse and prison, and a conviction costs a fine and at most 48 game hours of detention (a teleport to the Bolingbroke gate), never years.",
+  "limitations": [
+    "Only warrants and patrol recognition have been seen in a game log; hearings, buses and courthouse scenes are covered by code and rule tests only",
+    "No verified downtown courthouse coordinates: the default is the Rockford Hills civic center, movable with Ctrl+Alt+J",
+    "Cases are abstract records with no victims, witnesses or lawyers beyond scene extras",
+    "The player's hearing must be attended on foot within 40 m of the courthouse during the eight hours after the set time",
+    "Legal values follow California practice loosely and are rounded for play",
+    "Hotkeys are hard-coded; the [Keys] INI section only documents them"
+  ],
+  "roadmap": [
+    "Field-test hearings, prison buses and protests over several play sessions and tune from the log",
+    "Courthouse presets or a verified courthouse location",
+    "Configurable hotkeys",
+    "Use creation calls that also compile against SHVDN Enhanced"
+  ],
+  "history": [
+    {
+      "date": "2026-11-15",
+      "event": "Built with zero warnings and 72 passing tests, and installed together with the Road Law LS change that reads warrants"
+    },
+    {
+      "date": "2026-11-15",
+      "event": "First in-game session: docket seeded with 18 cases, warrants and patrol recognition triggered"
+    },
+    {
+      "date": "2026-11-28",
+      "event": "Prepared for public release: English text, build script, architecture notes"
+    }
+  ],
+  "human_contributions": [
+    "Concept of a justice system with memory: crimes no longer vanish, escapes leave warrants, arrests lead to court dates",
+    "Weekday court hours and the already-busy docket at first launch ('the court already has cases in progress')",
+    "Player sentence kept playable: a fine and at most 48 h of detention for a felony, in line with the nothing-can-kill-me rule",
+    "Integrated-graphics budget: nothing exists far from the player, crowd and police capped in the INI, logic twice a second",
+    "Rioters never damage the player's car and tear gas is harmless to the player",
+    "Courthouse position made movable in game because no verified downtown courthouse coordinates exist; Rockford Hills civic center as default",
+    "Warrant published as Justice.Warrant so Road Law LS finds it at a traffic stop",
+    "Demo hotkeys for verdict day and the prison bus so the scenes can be seen without waiting"
+  ],
+  "source_matched": "The SHA-256 of JusticeLS.dll in the project folder (a8173b5a...) equals the copy in the deactivated scripts folder and the hash in the project's BUILD_REPORT.txt; there is no copy in the live game scripts folder. src/*.cs in the project root (newer than the BACKUP_CODEROUTE folder, which only holds an older Road Law LS binary) is the source of that DLL.",
+  "excluded": [
+    "JusticeLS.dll and tests/JusticeTests.exe (binaries, rebuilt by scripts/build.ps1)",
+    "BACKUP_CODEROUTE/CodeRoute.dll (a binary of another mod, Road Law LS, which has its own repository)",
+    "INSTALL.ps1, ROLLBACK.ps1, BUILD_AND_TEST.ps1 and BUILD_REPORT.txt (hard-coded local paths, replaced by the shared scripts/)",
+    "JusticeLS.log and JusticeLS.state (runtime data)"
+  ]
+}

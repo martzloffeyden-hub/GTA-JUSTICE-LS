@@ -1,0 +1,26 @@
+Justice LS 1.0.0 - install
+
+Arrests become persistent court cases, prison buses and courthouse protests
+
+REQUIREMENTS (GTA V Legacy, story mode)
+  - ScriptHookV current build for GTA V Legacy
+  - ScriptHookVDotNet 3 3.7.0 nightly (built against nightly.188)
+  - Road Law LS any build that reads Justice.Warrant (optional)
+
+INSTALL
+  1. Right-click the zip > Properties > Unblock, then extract it.
+  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+     scripts/JusticeLS.dll
+     scripts/JusticeLS.ini
+  3. Start story mode.
+
+CONTROLS
+  Ctrl+Alt+J             Set the courthouse to where you stand, facing the doors; the position and facing are written to the INI
+  Ctrl+Alt+P             Demo: turn a high-profile trial into verdict day (verdict in 30 game minutes if the court is sitting)
+  Ctrl+Alt+B             Demo: send an escorted prison bus toward the nearer of courthouse or prison
+
+UNINSTALL
+  Delete the files above (plus the .log / state files the mod created next to them).
+
+Never use script mods in GTA Online.
+Docs, source and bug reports: https://github.com/martzloffeyden-hub/GTA-JUSTICE-LS
